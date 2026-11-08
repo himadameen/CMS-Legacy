@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_marketing_labeled_sorts",
+  "info": { "displayName": "Labeled Sort Item" },
+  "attributes": {
+    "label": { "type": "string" },
+    "text": { "type": "string" },
+    "sortOrder": { "type": "integer", "default": 0 }
+  }
+}

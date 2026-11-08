@@ -27,6 +27,7 @@ export type CatalogProduct = {
   imageUrls?: string[];
   imageAlt: string;
   specs?: Record<string, unknown>;
+  mainCategoryId?: string;
   subCategoryId?: string;
   subCategoryLabel?: string;
   quantityAvailable?: number;
@@ -85,6 +86,7 @@ export type ProductRow = {
   sub_category?: {
     documentId: string;
     slug?: string;
+    catalogId?: string | null;
     label?: string;
     main_category?: {
       documentId: string;
@@ -184,7 +186,7 @@ export function activeProductFilters(subCategoryIds: string[]) {
 export function mapProduct(
   strapi: Core.Strapi,
   product: ProductRow,
-  options?: { includeSubCategory?: boolean }
+  options?: { includeSubCategory?: boolean; includeMainCategory?: boolean }
 ): CatalogProduct | null {
   if (!product.sku || !product.name) {
     return null;
@@ -197,7 +199,7 @@ export function mapProduct(
 
   const id = product.slug?.trim() || product.documentId;
   const specs = mapSpecs(product.specs);
-  const tags = mapProductTags(product.productTags);
+  const tags = normalizeProductTags(product.productTags);
 
   const base: CatalogProduct = {
     id,
@@ -213,9 +215,18 @@ export function mapProduct(
     ...(product.isActive === false ? { isActive: false } : { isActive: true }),
   };
 
-  if (options?.includeSubCategory && product.sub_category) {
-    base.subCategoryId = product.sub_category.slug || product.sub_category.documentId;
-    base.subCategoryLabel = product.sub_category.label;
+  if (product.sub_category) {
+    const main = product.sub_category.main_category;
+    if (options?.includeMainCategory && main) {
+      base.mainCategoryId = main.slug || main.documentId;
+    }
+    if (options?.includeSubCategory) {
+      base.subCategoryId =
+        product.sub_category.catalogId?.trim() ||
+        product.sub_category.slug ||
+        product.sub_category.documentId;
+      base.subCategoryLabel = product.sub_category.label;
+    }
   }
 
   return base;

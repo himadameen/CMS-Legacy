@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "site_settings",
+  "info": {
+    "singularName": "site-setting",
+    "pluralName": "site-settings",
+    "displayName": "Site Settings",
+    "description": "Global marketing assets and SEO per brand"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "brand": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::brand.brand",
+      "required": true
+    },
+    "seoDescription": { "type": "text" },
+    "publicTagline": { "type": "string" },
+    "publicLegalName": { "type": "string" },
+    "publicLogoTagline": { "type": "string" },
+    "logoFull": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "logoFullAlt": { "type": "string" },
+    "logoIcon": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "logoIconAlt": { "type": "string" },
+    "favicon": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "faviconAlt": { "type": "string" },
+    "defaultShareImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "defaultShareImageAlt": { "type": "string" },
+    "ogTitle": { "type": "string" },
+    "ogDescription": { "type": "text" },
+    "whatsappNumber": { "type": "string" },
+    "businessEmail": { "type": "email" },
+    "linkedInUrl": { "type": "string" },
+    "announcementEnabled": { "type": "boolean", "default": false },
+    "announcementItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "marketing.labeled-sort"
+    }
+  }
+}

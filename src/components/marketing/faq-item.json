@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_marketing_faq_items",
+  "info": { "displayName": "FAQ Item" },
+  "attributes": {
+    "key": { "type": "string" },
+    "question": { "type": "string" },
+    "answer": { "type": "text" },
+    "sortOrder": { "type": "integer", "default": 0 }
+  }
+}

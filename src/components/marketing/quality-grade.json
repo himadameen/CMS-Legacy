@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_marketing_quality_grades",
+  "info": { "displayName": "Quality Grade" },
+  "attributes": {
+    "key": { "type": "string" },
+    "label": { "type": "string" },
+    "copy": { "type": "text" },
+    "sortOrder": { "type": "integer", "default": 0 }
+  }
+}

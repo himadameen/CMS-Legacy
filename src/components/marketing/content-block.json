@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_marketing_content_blocks",
+  "info": { "displayName": "Content Block" },
+  "attributes": {
+    "eyebrow": { "type": "string" },
+    "title": { "type": "string" },
+    "lead": { "type": "text" },
+    "body": { "type": "text" },
+    "steps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "marketing.numbered-step"
+    },
+    "bullets": {
+      "type": "component",
+      "repeatable": true,
+      "component": "marketing.labeled-sort"
+    },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "imageAlt": { "type": "string" },
+    "ctaPrimary": {
+      "type": "component",
+      "repeatable": false,
+      "component": "marketing.link"
+    }
+  }
+}

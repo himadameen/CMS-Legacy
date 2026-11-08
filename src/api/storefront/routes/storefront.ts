@@ -14,6 +14,18 @@ export default {
     },
     {
       method: 'GET',
+      path: '/site/:brandSlug',
+      handler: 'storefront.site',
+      config: { auth: false },
+    },
+    {
+      method: 'POST',
+      path: '/site',
+      handler: 'storefront.site',
+      config: { auth: false },
+    },
+    {
+      method: 'GET',
       path: '/catalog/:brandSlug',
       handler: 'storefront.catalog',
       config: { auth: false },

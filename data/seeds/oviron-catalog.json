@@ -1,0 +1,361 @@
+{
+  "brandSlug": "oviron",
+  "brand": {
+    "name": "Oviron",
+    "slug": "oviron",
+    "legalName": "Oviron Global Trade",
+    "logoTagline": "Global Trade, Import, Export",
+    "tagline": "Crafted for Distinction. Built for the World.",
+    "skuPrefix": "OV",
+    "AboutBrand": "Explore leather footwear sourcing, wholesale supply, and private-label opportunities with Oviron. Contact us to discuss product specifications and export requirements.",
+    "isActive": true
+  },
+  "mainCategories": [
+    { "id": "shoes", "label": "Shoes", "subtitle": "Footwear sourcing & private label", "sortOrder": 1 },
+    { "id": "belts", "label": "Belts", "subtitle": "Leather belt programs", "sortOrder": 2 },
+    { "id": "bags", "label": "Bags", "subtitle": "Business & lifestyle carry", "sortOrder": 3 },
+    { "id": "wallets", "label": "Wallets", "subtitle": "Small leather goods", "sortOrder": 4 },
+    { "id": "others", "label": "Others", "subtitle": "Boxes & display", "sortOrder": 5 }
+  ],
+  "subCategories": [
+    { "mainId": "shoes", "id": "formal", "label": "Formal", "description": "Dress & business profiles", "sortOrder": 1 },
+    { "mainId": "shoes", "id": "casual", "label": "Casual", "description": "Everyday leather lines", "sortOrder": 2 },
+    { "mainId": "shoes", "id": "loafers", "label": "Loafers", "description": "Slip-on refinement", "sortOrder": 3 },
+    { "mainId": "shoes", "id": "boots", "label": "Boots", "description": "Ankle & lace-up boot profiles", "sortOrder": 4 },
+    { "mainId": "belts", "id": "formal", "label": "Formal", "sortOrder": 1 },
+    { "mainId": "belts", "id": "casual", "label": "Casual", "sortOrder": 2 },
+    { "mainId": "belts", "id": "design", "label": "Design", "sortOrder": 3 },
+    { "mainId": "bags", "id": "laptop", "label": "Laptop", "sortOrder": 1 },
+    { "mainId": "bags", "id": "handbag", "label": "HandBag", "sortOrder": 2 },
+    { "mainId": "bags", "id": "premium", "label": "Premium Bag", "sortOrder": 3 },
+    { "mainId": "bags", "id": "sling", "label": "Sling Bag", "sortOrder": 4 },
+    { "mainId": "bags", "id": "cashier", "label": "Cashier Bag", "sortOrder": 5 },
+    { "mainId": "wallets", "id": "two-fold", "label": "Two Fold", "sortOrder": 1 },
+    { "mainId": "wallets", "id": "three-fold", "label": "Three Fold", "sortOrder": 2 },
+    { "mainId": "wallets", "id": "card-holder", "label": "Card Holder", "sortOrder": 3 },
+    { "mainId": "others", "id": "jewel-box", "label": "Jewel Box", "sortOrder": 1 },
+    { "mainId": "others", "id": "watch-box", "label": "Watch Box", "sortOrder": 2 }
+  ],
+  "categoryDefaults": {
+    "shoes": {
+      "typicalUse": "Footwear wholesale & private-label programs",
+      "upperMaterial": "Full-grain or agreed leather grade",
+      "lining": "As per approved sample",
+      "soleType": "Leather or rubber unit — style dependent",
+      "construction": "Cemented / welt — per specification",
+      "Sizes": { "eu": "39–46", "uk": "6–12", "us": "7–13" },
+      "colorRuns": "Palette agreed per season or program",
+      "gradeOptions": "Internal grades A+ through C — per supplier",
+      "privateLabel": "Branding & packaging scoped at MOQ",
+      "packaging": "Retail or export — buyer brief"
+    },
+    "belts": {
+      "typicalUse": "Retail & uniform belt programs",
+      "upperMaterial": "Full-grain leather",
+      "lining": "Leather or split backing",
+      "soleType": "N/A",
+      "construction": "Stitched edge / bonded — per design",
+      "Sizes": { "eu": "Sized per spec", "uk": "Sized per spec", "us": "Sized per spec" },
+      "colorRuns": "Palette agreed per season or program",
+      "gradeOptions": "Internal grades A+ through C — per supplier",
+      "privateLabel": "Branding & packaging scoped at MOQ",
+      "packaging": "Retail or export — buyer brief"
+    },
+    "bags": {
+      "typicalUse": "Retail, corporate gifting, travel retail",
+      "upperMaterial": "Leather or leather-textile combination",
+      "lining": "Textile or suede lining",
+      "soleType": "N/A",
+      "construction": "Reinforced stress points — spec per model",
+      "Sizes": { "eu": "Sized per spec", "uk": "Sized per spec", "us": "Sized per spec" },
+      "colorRuns": "Palette agreed per season or program",
+      "gradeOptions": "Internal grades A+ through C — per supplier",
+      "privateLabel": "Branding & packaging scoped at MOQ",
+      "packaging": "Retail or export — buyer brief"
+    },
+    "wallets": {
+      "typicalUse": "Retail sets & private-label gifting",
+      "upperMaterial": "Leather — grade per price band",
+      "lining": "Leather or RFID lining optional",
+      "soleType": "N/A",
+      "construction": "Machine or hand-finished — per SKU",
+      "Sizes": { "eu": "Sized per spec", "uk": "Sized per spec", "us": "Sized per spec" },
+      "colorRuns": "Palette agreed per season or program",
+      "gradeOptions": "Internal grades A+ through C — per supplier",
+      "privateLabel": "Branding & packaging scoped at MOQ",
+      "packaging": "Retail or export — buyer brief"
+    },
+    "others": {
+      "typicalUse": "Display, gifting, and boutique add-ons",
+      "upperMaterial": "Leather, wood, or mixed materials — per design",
+      "lining": "Interior finish per specification",
+      "soleType": "N/A",
+      "construction": "Custom build — MOQ dependent",
+      "Sizes": { "eu": "Sized per spec", "uk": "Sized per spec", "us": "Sized per spec" },
+      "colorRuns": "Palette agreed per season or program",
+      "gradeOptions": "Internal grades A+ through C — per supplier",
+      "privateLabel": "Branding & packaging scoped at MOQ",
+      "packaging": "Retail or export — buyer brief"
+    }
+  },
+  "products": [
+    {
+      "id": "oxford",
+      "sku": "OV-SH-01",
+      "name": "Oxford Formal",
+      "description": "Classic closed lacing.",
+      "mainCategoryId": "shoes",
+      "subCategoryId": "formal",
+      "subCategoryLabel": "Formal",
+      "imageAlt": "Formal oxford leather shoes",
+      "sortOrder": 1,
+      "homeSort": 1,
+      "specs": {
+        "typicalUse": "Corporate, formal retail, uniform programs",
+        "upperMaterial": "Full-grain leather (grade agreed per order)",
+        "lining": "Leather or textile — confirmed per SKU",
+        "soleType": "Leather sole or rubber unit — style dependent",
+        "construction": "Cemented / welt options discussed per spec",
+        "Sizes": { "eu": "39–46", "uk": "6–12", "us": "7–13" },
+        "colorRuns": "Black, brown, oxblood — custom swatches available",
+        "gradeOptions": "A+ through C — internal supplier labels",
+        "privateLabel": "Logo, insole, box — feasibility per MOQ",
+        "packaging": "Retail box or export carton — buyer brief"
+      }
+    },
+    {
+      "id": "office",
+      "sku": "OV-SH-02",
+      "name": "Business Derby",
+      "description": "Office-ready leather.",
+      "mainCategoryId": "shoes",
+      "subCategoryId": "formal",
+      "subCategoryLabel": "Formal",
+      "imageAlt": "Business leather derby shoes",
+      "sortOrder": 2,
+      "homeSort": 2,
+      "specs": {
+        "typicalUse": "Office wear, wholesale assortments",
+        "upperMaterial": "Corrected or full-grain leather",
+        "lining": "Breathable textile or leather",
+        "soleType": "Rubber heel & sole — anti-slip options",
+        "construction": "Cemented construction standard",
+        "Sizes": { "eu": "39–46", "uk": "6–12", "us": "7–13" },
+        "colorRuns": "Black, tan, dark brown"
+      }
+    },
+    {
+      "id": "loafers",
+      "sku": "OV-SH-03",
+      "name": "Premium Loafers",
+      "description": "Slip-on refinement.",
+      "mainCategoryId": "shoes",
+      "subCategoryId": "loafers",
+      "subCategoryLabel": "Loafers",
+      "imageAlt": "Premium leather loafers",
+      "sortOrder": 3,
+      "homeSort": 3,
+      "specs": {
+        "Sizes": { "eu": "39–45", "uk": "6–11", "us": "7–12" },
+        "colorRuns": "Brown, navy, black, suede tones"
+      }
+    },
+    {
+      "id": "driving",
+      "sku": "OV-SH-04",
+      "name": "Driving Moccasin",
+      "description": "Soft casual luxury.",
+      "mainCategoryId": "shoes",
+      "subCategoryId": "casual",
+      "subCategoryLabel": "Casual",
+      "imageAlt": "Leather driving moccasin",
+      "sortOrder": 4,
+      "homeSort": 4
+    },
+    {
+      "id": "casual",
+      "sku": "OV-SH-05",
+      "name": "Casual Lace-Up",
+      "description": "Relaxed wholesale line.",
+      "mainCategoryId": "shoes",
+      "subCategoryId": "casual",
+      "subCategoryLabel": "Casual",
+      "imageAlt": "Casual leather lace-up",
+      "sortOrder": 5,
+      "homeSort": 5
+    },
+    {
+      "id": "boat",
+      "sku": "OV-SH-06",
+      "name": "Deck & Resort",
+      "description": "Light resort profiles.",
+      "mainCategoryId": "shoes",
+      "subCategoryId": "casual",
+      "subCategoryLabel": "Casual",
+      "imageAlt": "Casual deck style leather shoe",
+      "sortOrder": 6,
+      "homeSort": 6
+    },
+    {
+      "id": "chelsea-boot",
+      "sku": "OV-SH-10",
+      "name": "Chelsea Boot",
+      "description": "Elastic-side wholesale boot.",
+      "mainCategoryId": "shoes",
+      "subCategoryId": "boots",
+      "subCategoryLabel": "Boots",
+      "imageAlt": "Leather chelsea boot",
+      "sortOrder": 7,
+      "homeSort": 7,
+      "specs": {
+        "typicalUse": "Autumn/winter retail & uniform",
+        "colorRuns": "Black, tan, oxblood",
+        "Sizes": { "eu": "39–46", "uk": "6–12", "us": "7–13" }
+      }
+    },
+    {
+      "id": "belt-formal-classic",
+      "sku": "OV-BL-01",
+      "name": "Classic Dress Belt",
+      "description": "Pin buckle — uniform & retail.",
+      "mainCategoryId": "belts",
+      "subCategoryId": "formal",
+      "subCategoryLabel": "Formal",
+      "imageAlt": "Formal leather dress belt",
+      "sortOrder": 8,
+      "specs": { "colorRuns": "Black, brown" }
+    },
+    {
+      "id": "belt-casual-web",
+      "sku": "OV-BL-02",
+      "name": "Casual Leather Belt",
+      "description": "Matte hardware options.",
+      "mainCategoryId": "belts",
+      "subCategoryId": "casual",
+      "subCategoryLabel": "Casual",
+      "imageAlt": "Casual leather belt",
+      "sortOrder": 9
+    },
+    {
+      "id": "belt-design-plaque",
+      "sku": "OV-BL-03",
+      "name": "Designer Plaque Belt",
+      "description": "Custom plaque & emboss.",
+      "mainCategoryId": "belts",
+      "subCategoryId": "design",
+      "subCategoryLabel": "Design",
+      "imageAlt": "Designer leather belt",
+      "sortOrder": 10
+    },
+    {
+      "id": "bag-laptop-slim",
+      "sku": "OV-BG-01",
+      "name": "Slim Laptop Brief",
+      "description": "13–15″ laptop chamber.",
+      "mainCategoryId": "bags",
+      "subCategoryId": "laptop",
+      "subCategoryLabel": "Laptop",
+      "imageAlt": "Leather laptop bag",
+      "sortOrder": 11
+    },
+    {
+      "id": "bag-hand-tote",
+      "sku": "OV-BG-02",
+      "name": "Structured Tote",
+      "description": "Day-to-office profile.",
+      "mainCategoryId": "bags",
+      "subCategoryId": "handbag",
+      "subCategoryLabel": "HandBag",
+      "imageAlt": "Leather handbag",
+      "sortOrder": 12
+    },
+    {
+      "id": "bag-premium-weekend",
+      "sku": "OV-BG-03",
+      "name": "Weekend Holdall",
+      "description": "Full-grain travel holdall.",
+      "mainCategoryId": "bags",
+      "subCategoryId": "premium",
+      "subCategoryLabel": "Premium Bag",
+      "imageAlt": "Premium leather holdall",
+      "sortOrder": 13
+    },
+    {
+      "id": "bag-sling-cross",
+      "sku": "OV-BG-04",
+      "name": "Crossbody Sling",
+      "description": "Compact crossbody.",
+      "mainCategoryId": "bags",
+      "subCategoryId": "sling",
+      "subCategoryLabel": "Sling Bag",
+      "imageAlt": "Leather sling bag",
+      "sortOrder": 14
+    },
+    {
+      "id": "bag-cashier-messenger",
+      "sku": "OV-BG-05",
+      "name": "Messenger Cashier",
+      "description": "Retail & hospitality use.",
+      "mainCategoryId": "bags",
+      "subCategoryId": "cashier",
+      "subCategoryLabel": "Cashier Bag",
+      "imageAlt": "Leather messenger bag",
+      "sortOrder": 15
+    },
+    {
+      "id": "wallet-bifold",
+      "sku": "OV-WL-01",
+      "name": "Bi-Fold Wallet",
+      "description": "Classic billfold.",
+      "mainCategoryId": "wallets",
+      "subCategoryId": "two-fold",
+      "subCategoryLabel": "Two Fold",
+      "imageAlt": "Leather bi-fold wallet",
+      "sortOrder": 16
+    },
+    {
+      "id": "wallet-trifold",
+      "sku": "OV-WL-02",
+      "name": "Tri-Fold Wallet",
+      "description": "Compact tri-fold.",
+      "mainCategoryId": "wallets",
+      "subCategoryId": "three-fold",
+      "subCategoryLabel": "Three Fold",
+      "imageAlt": "Leather tri-fold wallet",
+      "sortOrder": 17
+    },
+    {
+      "id": "wallet-card-slim",
+      "sku": "OV-WL-03",
+      "name": "Slim Card Holder",
+      "description": "Minimal card sleeve.",
+      "mainCategoryId": "wallets",
+      "subCategoryId": "card-holder",
+      "subCategoryLabel": "Card Holder",
+      "imageAlt": "Leather card holder",
+      "sortOrder": 18
+    },
+    {
+      "id": "other-jewel-box",
+      "sku": "OV-OT-01",
+      "name": "Jewellery Box",
+      "description": "Velvet-lined presentation box.",
+      "mainCategoryId": "others",
+      "subCategoryId": "jewel-box",
+      "subCategoryLabel": "Jewel Box",
+      "imageAlt": "Leather jewellery box",
+      "sortOrder": 19
+    },
+    {
+      "id": "other-watch-box",
+      "sku": "OV-OT-02",
+      "name": "Watch Box",
+      "description": "Single & double watch cases.",
+      "mainCategoryId": "others",
+      "subCategoryId": "watch-box",
+      "subCategoryLabel": "Watch Box",
+      "imageAlt": "Leather watch box",
+      "sortOrder": 20
+    }
+  ]
+}

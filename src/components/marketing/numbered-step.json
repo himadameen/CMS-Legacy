@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_marketing_numbered_steps",
+  "info": { "displayName": "Numbered Step" },
+  "attributes": {
+    "stepKey": { "type": "string" },
+    "title": { "type": "string" },
+    "copy": { "type": "text" },
+    "sortOrder": { "type": "integer", "default": 0 }
+  }
+}

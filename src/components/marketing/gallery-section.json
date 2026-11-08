@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_marketing_gallery_sections",
+  "info": { "displayName": "Gallery Section" },
+  "attributes": {
+    "sectionTitle": { "type": "string" },
+    "sectionSubtitle": { "type": "string" },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "marketing.gallery-item"
+    }
+  }
+}

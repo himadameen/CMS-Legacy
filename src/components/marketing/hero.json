@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_marketing_heroes",
+  "info": { "displayName": "Hero" },
+  "attributes": {
+    "eyebrow": { "type": "string" },
+    "title": { "type": "string" },
+    "titleAccent": { "type": "string" },
+    "copy": { "type": "text" },
+    "slideIntervalMs": { "type": "integer", "default": 5000 },
+    "highlights": {
+      "type": "component",
+      "repeatable": true,
+      "component": "marketing.labeled-sort"
+    },
+    "ctaPrimary": {
+      "type": "component",
+      "repeatable": false,
+      "component": "marketing.link"
+    },
+    "ctaSecondary": {
+      "type": "component",
+      "repeatable": false,
+      "component": "marketing.link"
+    },
+    "slides": {
+      "type": "component",
+      "repeatable": true,
+      "component": "marketing.hero-slide"
+    }
+  }
+}

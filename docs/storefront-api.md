@@ -20,10 +20,29 @@ Featured products first (`featuredOnHome`, then `homeSort`), then by publish dat
 {
   "brand": { "name", "slug", "tagline", "aboutBrand", ... },
   "categories": [{ "id": "shoes", "label", "subtitle", "sortOrder" }],
-  "products": [{ "id", "sku", "name", "description", "imageUrl", "imageUrls", "imageAlt", "specs", "subCategoryId", "subCategoryLabel" }],
-  "pagination": { "page", "pageSize", "total", "pageCount" }
+  "products": [{ "id", "sku", "name", "description", "imageUrl", "imageUrls", "imageAlt", "specs", "mainCategoryId", "subCategoryId", "subCategoryLabel", "tags": ["recommended", ...] }],
+  "pagination": { "page", "pageSize", "total", "pageCount" },
+  "marketing": { "version", "hero", "gallery", ... }
 }
 ```
+
+Home marketing copy/media is assembled from the **Home Marketing** content type (per brand). See `docs/marketing-cms-admin.md`.
+
+**Cache-Control:** `public, max-age=60, s-maxage=300, stale-while-revalidate=86400` plus `ETag` from `marketing.version`.
+
+## Site — global chrome per brand
+
+**POST** `/api/site`
+
+```json
+{ "brand": "oviron" }
+```
+
+**GET** `/api/site/oviron`
+
+**Response:** `{ "site": { "version", "brand", "assets", "shareDefaults", "contact", "announcement" } }` (from **Site Settings** + brand fields).
+
+Same cache headers as home marketing (`site.version`).
 
 ## Catalog — brand + main category
 
@@ -120,6 +139,8 @@ Or `"product": "oxford"` (slug). **`brand` is required** (slug or name) so the p
 - **mainCategories** — published main categories for this brand  
 - **subCategories** — published sub categories under those mains  
 
-Product payloads also include **`quantityAvailable`**, **`tags`** (display labels), and **`isActive`**.
+Product payloads also include **`quantityAvailable`**, **`tags`** (enum **keys** e.g. `recommended`, `fast_moving`), and **`isActive`**.
+
+**Frontend master doc (copy-paste for Next.js):** [`docs/frontend-api-master-prompt.md`](./frontend-api-master-prompt.md)
 
 See **docs/product-fields-admin.md** for Strapi Admin setup.

@@ -1,0 +1,80 @@
+{
+  "kind": "collectionType",
+  "collectionName": "home_marketings",
+  "info": {
+    "singularName": "home-marketing",
+    "pluralName": "home-marketings",
+    "displayName": "Home Marketing",
+    "description": "Home page marketing copy and media per brand"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "brand": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::brand.brand",
+      "required": true
+    },
+    "footerBlurb": { "type": "text" },
+    "introSplash": {
+      "type": "component",
+      "repeatable": false,
+      "component": "marketing.intro-splash"
+    },
+    "hero": {
+      "type": "component",
+      "repeatable": false,
+      "component": "marketing.hero"
+    },
+    "campaignBanner": {
+      "type": "component",
+      "repeatable": false,
+      "component": "marketing.campaign-banner"
+    },
+    "gallery": {
+      "type": "component",
+      "repeatable": false,
+      "component": "marketing.gallery-section"
+    },
+    "approach": {
+      "type": "component",
+      "repeatable": false,
+      "component": "marketing.content-block"
+    },
+    "privateLabel": {
+      "type": "component",
+      "repeatable": false,
+      "component": "marketing.content-block"
+    },
+    "faqItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "marketing.faq-item"
+    },
+    "testimonialItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "marketing.testimonial-item"
+    },
+    "buyerProcessIntro": {
+      "type": "component",
+      "repeatable": false,
+      "component": "marketing.section-intro"
+    },
+    "buyerProcessSteps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "marketing.process-step"
+    },
+    "qualityGradesIntro": {
+      "type": "component",
+      "repeatable": false,
+      "component": "marketing.section-intro"
+    },
+    "qualityGrades": {
+      "type": "component",
+      "repeatable": true,
+      "component": "marketing.quality-grade"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_marketing_testimonial_items",
+  "info": { "displayName": "Testimonial" },
+  "attributes": {
+    "key": { "type": "string" },
+    "audience": {
+      "type": "enumeration",
+      "enum": ["client", "partner", "buyer"],
+      "default": "client"
+    },
+    "quote": { "type": "text" },
+    "attribution": { "type": "string" },
+    "rating": { "type": "integer", "min": 0, "max": 5 },
+    "tags": { "type": "text" },
+    "verified": { "type": "boolean", "default": false },
+    "sortOrder": { "type": "integer", "default": 0 }
+  }
+}

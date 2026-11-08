@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_marketing_gallery_items",
+  "info": { "displayName": "Gallery Item" },
+  "attributes": {
+    "key": { "type": "string" },
+    "title": { "type": "string" },
+    "sortOrder": { "type": "integer", "default": 0 },
+    "span": {
+      "type": "enumeration",
+      "enum": ["normal", "wide", "tall", "feature"],
+      "default": "normal"
+    },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "imageAlt": { "type": "string", "required": true }
+  }
+}

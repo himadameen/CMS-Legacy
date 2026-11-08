@@ -479,6 +479,65 @@ export interface ApiBrandBrand extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiHomeMarketingHomeMarketing
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'home_marketings';
+  info: {
+    description: 'Home page marketing copy and media per brand';
+    displayName: 'Home Marketing';
+    pluralName: 'home-marketings';
+    singularName: 'home-marketing';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    approach: Schema.Attribute.Component<'marketing.content-block', false>;
+    brand: Schema.Attribute.Relation<'manyToOne', 'api::brand.brand'> &
+      Schema.Attribute.Required;
+    buyerProcessIntro: Schema.Attribute.Component<
+      'marketing.section-intro',
+      false
+    >;
+    buyerProcessSteps: Schema.Attribute.Component<
+      'marketing.process-step',
+      true
+    >;
+    campaignBanner: Schema.Attribute.Component<
+      'marketing.campaign-banner',
+      false
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    faqItems: Schema.Attribute.Component<'marketing.faq-item', true>;
+    footerBlurb: Schema.Attribute.Text;
+    gallery: Schema.Attribute.Component<'marketing.gallery-section', false>;
+    hero: Schema.Attribute.Component<'marketing.hero', false>;
+    introSplash: Schema.Attribute.Component<'marketing.intro-splash', false>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::home-marketing.home-marketing'
+    > &
+      Schema.Attribute.Private;
+    privateLabel: Schema.Attribute.Component<'marketing.content-block', false>;
+    publishedAt: Schema.Attribute.DateTime;
+    qualityGrades: Schema.Attribute.Component<'marketing.quality-grade', true>;
+    qualityGradesIntro: Schema.Attribute.Component<
+      'marketing.section-intro',
+      false
+    >;
+    testimonialItems: Schema.Attribute.Component<
+      'marketing.testimonial-item',
+      true
+    >;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiMainCategoryMainCategory
   extends Struct.CollectionTypeSchema {
   collectionName: 'main_categories';
@@ -547,8 +606,7 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     name: Schema.Attribute.String;
-    primaryImage: Schema.Attribute.Media<'images' | 'files' | 'videos'> &
-      Schema.Attribute.Required;
+    primaryImage: Schema.Attribute.Media<'images' | 'files' | 'videos'>;
     productTags: Schema.Attribute.Enumeration<
       [
         'hot_sale',
@@ -583,6 +641,59 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiSiteSettingSiteSetting extends Struct.CollectionTypeSchema {
+  collectionName: 'site_settings';
+  info: {
+    description: 'Global marketing assets and SEO per brand';
+    displayName: 'Site Settings';
+    pluralName: 'site-settings';
+    singularName: 'site-setting';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    announcementEnabled: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    announcementItems: Schema.Attribute.Component<
+      'marketing.labeled-sort',
+      true
+    >;
+    brand: Schema.Attribute.Relation<'manyToOne', 'api::brand.brand'> &
+      Schema.Attribute.Required;
+    businessEmail: Schema.Attribute.Email;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    defaultShareImage: Schema.Attribute.Media<'images'>;
+    defaultShareImageAlt: Schema.Attribute.String;
+    favicon: Schema.Attribute.Media<'images'>;
+    faviconAlt: Schema.Attribute.String;
+    linkedInUrl: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::site-setting.site-setting'
+    > &
+      Schema.Attribute.Private;
+    logoFull: Schema.Attribute.Media<'images'>;
+    logoFullAlt: Schema.Attribute.String;
+    logoIcon: Schema.Attribute.Media<'images'>;
+    logoIconAlt: Schema.Attribute.String;
+    ogDescription: Schema.Attribute.Text;
+    ogTitle: Schema.Attribute.String;
+    publicLegalName: Schema.Attribute.String;
+    publicLogoTagline: Schema.Attribute.String;
+    publicTagline: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    seoDescription: Schema.Attribute.Text;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    whatsappNumber: Schema.Attribute.String;
+  };
+}
+
 export interface ApiSubCategorySubCategory extends Struct.CollectionTypeSchema {
   collectionName: 'sub_categories';
   info: {
@@ -594,6 +705,7 @@ export interface ApiSubCategorySubCategory extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    catalogId: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1131,8 +1243,10 @@ declare module '@strapi/strapi' {
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
       'api::brand.brand': ApiBrandBrand;
+      'api::home-marketing.home-marketing': ApiHomeMarketingHomeMarketing;
       'api::main-category.main-category': ApiMainCategoryMainCategory;
       'api::product.product': ApiProductProduct;
+      'api::site-setting.site-setting': ApiSiteSettingSiteSetting;
       'api::sub-category.sub-category': ApiSubCategorySubCategory;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;

@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_marketing_hero_slides",
+  "info": { "displayName": "Hero Slide" },
+  "attributes": {
+    "sortOrder": { "type": "integer", "default": 0 },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "imageAlt": { "type": "string", "required": true }
+  }
+}

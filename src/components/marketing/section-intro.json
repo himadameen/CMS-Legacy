@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_marketing_section_intros",
+  "info": { "displayName": "Section Intro" },
+  "attributes": {
+    "eyebrow": { "type": "string" },
+    "title": { "type": "string" },
+    "lead": { "type": "text" },
+    "disclaimer": { "type": "text" }
+  }
+}

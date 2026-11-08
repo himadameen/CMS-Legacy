@@ -1,6 +1,12 @@
 import type { Core } from '@strapi/strapi';
 
 import {
+  assembleMarketingPayload,
+  assembleSitePayload,
+  findPublishedHomeMarketing,
+  findPublishedSiteSetting,
+} from '../../../utils/marketing-assembler';
+import {
   buildPaginationMeta,
   activeProductFilters,
   findPublishedBrand,
@@ -28,11 +34,16 @@ type MainCategoryRow = {
 type SubCategoryRow = {
   documentId: string;
   slug?: string;
+  catalogId?: string | null;
   label?: string;
   description?: string;
   sortOrder?: number | null;
   main_category?: { documentId: string };
 };
+
+function subCategoryPublicId(sub: SubCategoryRow): string {
+  return sub.catalogId?.trim() || sub.slug || sub.documentId;
+}
 
 export default ({ strapi }: { strapi: Core.Strapi }) => ({
   async getHomeData(
@@ -44,17 +55,21 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
     categories: Array<{ id: string; label: string; subtitle?: string; sortOrder?: number }>;
     products: CatalogProduct[];
     pagination: PaginationMeta;
+    marketing: ReturnType<typeof assembleMarketingPayload>;
   } | null> {
     const brand = await findPublishedBrand(strapi, brandKey);
     if (!brand) {
       return null;
     }
 
-    const mainCategories = (await strapi.documents('api::main-category.main-category').findMany({
-      filters: { brand: { documentId: { $eq: brand.documentId } } },
-      status: 'published',
-      sort: ['sortOrder:asc', 'label:asc'],
-    })) as MainCategoryRow[];
+    const [mainCategories, homeMarketing] = await Promise.all([
+      strapi.documents('api::main-category.main-category').findMany({
+        filters: { brand: { documentId: { $eq: brand.documentId } } },
+        status: 'published',
+        sort: ['sortOrder:asc', 'label:asc'],
+      }) as Promise<MainCategoryRow[]>,
+      findPublishedHomeMarketing(strapi, brand.documentId),
+    ]);
 
     const categories = mainCategories.map((main) => ({
       id: main.slug || main.documentId,
@@ -63,6 +78,8 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
       ...(main.sortOrder != null ? { sortOrder: main.sortOrder } : {}),
     }));
 
+    const marketing = assembleMarketingPayload(strapi, homeMarketing);
+
     const subIds = await getSubCategoryIdsForBrand(strapi, brand.documentId);
     if (subIds.length === 0) {
       return {
@@ -70,6 +87,7 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
         categories,
         products: [],
         pagination: buildPaginationMeta(page, pageSize, 0),
+        marketing,
       };
     }
 
@@ -105,7 +123,9 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
     const start = (page - 1) * pageSize;
     const slice = allForSort.slice(start, start + pageSize);
     const products = slice
-      .map((p) => mapProduct(strapi, p, { includeSubCategory: true }))
+      .map((p) =>
+        mapProduct(strapi, p, { includeSubCategory: true, includeMainCategory: true })
+      )
       .filter((p): p is CatalogProduct => p !== null);
 
     return {
@@ -113,7 +133,18 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
       categories,
       products,
       pagination: buildPaginationMeta(page, pageSize, total),
+      marketing,
     };
+  },
+
+  async getSiteData(brandKey: string) {
+    const brand = await findPublishedBrand(strapi, brandKey);
+    if (!brand) {
+      return null;
+    }
+
+    const settings = await findPublishedSiteSetting(strapi, brand.documentId);
+    return assembleSitePayload(strapi, brand, settings);
   },
 
   async getCatalogNested(brandKey: string, mainCategorySlug: string) {
@@ -164,7 +195,7 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
     }
 
     const subcategories = subs.map((sub) => ({
-      id: sub.slug || sub.documentId,
+      id: subCategoryPublicId(sub),
       label: sub.label ?? '',
       ...(sub.description ? { description: sub.description } : {}),
       ...(sub.sortOrder != null ? { sortOrder: sub.sortOrder } : {}),
@@ -227,7 +258,7 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
 
     const subIds = subs.map((s) => s.documentId);
     const subcategories = subs.map((sub) => ({
-      id: sub.slug || sub.documentId,
+      id: subCategoryPublicId(sub),
       label: sub.label ?? '',
       ...(sub.description ? { description: sub.description } : {}),
       ...(sub.sortOrder != null ? { sortOrder: sub.sortOrder } : {}),
@@ -272,7 +303,9 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
       },
       subcategories,
       products: products
-        .map((p) => mapProduct(strapi, p, { includeSubCategory: true }))
+        .map((p) =>
+        mapProduct(strapi, p, { includeSubCategory: true, includeMainCategory: true })
+      )
         .filter((p): p is CatalogProduct => p !== null),
       pagination: buildPaginationMeta(page, pageSize, total),
     };
@@ -306,7 +339,10 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
       return null;
     }
 
-    const mapped = mapProduct(strapi, row);
+    const mapped = mapProduct(strapi, row, {
+      includeSubCategory: true,
+      includeMainCategory: true,
+    });
     if (!mapped) {
       return null;
     }
@@ -323,7 +359,7 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
         : undefined,
       subCategory: sub
         ? {
-            id: sub.slug || sub.documentId,
+            id: subCategoryPublicId(sub),
             label: sub.label ?? '',
           }
         : undefined,

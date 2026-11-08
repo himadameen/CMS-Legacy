@@ -1,0 +1,11 @@
+{
+  "collectionName": "components_marketing_intro_splashes",
+  "info": { "displayName": "Intro Splash" },
+  "attributes": {
+    "enabled": { "type": "boolean", "default": false },
+    "pre": { "type": "string" },
+    "title": { "type": "string" },
+    "tagline": { "type": "string" },
+    "durationMs": { "type": "integer", "default": 2800 }
+  }
+}

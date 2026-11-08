@@ -18,6 +18,9 @@
       "type": "uid",
       "targetField": ""
     },
+    "catalogId": {
+      "type": "string"
+    },
     "description": {
       "type": "text"
     },

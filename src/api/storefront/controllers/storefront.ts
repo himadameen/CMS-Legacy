@@ -6,6 +6,16 @@ function setCache(ctx: { set: (k: string, v: string) => void }, seconds: number)
   ctx.set('Cache-Control', `public, max-age=${seconds}, stale-while-revalidate=60`);
 }
 
+function setMarketingCache(ctx: { set: (k: string, v: string) => void }, version?: string) {
+  ctx.set(
+    'Cache-Control',
+    'public, max-age=60, s-maxage=300, stale-while-revalidate=86400'
+  );
+  if (version) {
+    ctx.set('ETag', `"marketing-${version}"`);
+  }
+}
+
 function readBrand(ctx: { params?: { brandSlug?: string }; request?: { body?: Record<string, unknown> } }) {
   return (
     (ctx.params?.brandSlug as string | undefined)?.trim() ||
@@ -112,7 +122,40 @@ export default {
       return ctx.notFound('Brand not found or not published.');
     }
 
-    setCache(ctx, 60);
+    const marketingVersion =
+      typeof data.marketing === 'object' &&
+      data.marketing !== null &&
+      'version' in data.marketing
+        ? String((data.marketing as { version?: string }).version)
+        : undefined;
+    setMarketingCache(ctx, marketingVersion);
+    ctx.body = data;
+  },
+
+  async site(ctx: {
+    params?: { brandSlug?: string };
+    request?: { body?: Record<string, unknown> };
+    notFound: (msg?: string) => unknown;
+    badRequest: (msg?: string) => unknown;
+    body: unknown;
+    set: (k: string, v: string) => void;
+  }) {
+    const { strapi } = global as unknown as { strapi: Core.Strapi };
+    const brand = readBrand(ctx);
+    if (!brand) {
+      return ctx.badRequest('Provide "brand" (slug or name).');
+    }
+
+    const data = await strapi.service('api::storefront.storefront').getSiteData(brand);
+    if (!data) {
+      return ctx.notFound('Brand not found or not published.');
+    }
+
+    const siteVersion =
+      typeof data.site === 'object' && data.site !== null && 'version' in data.site
+        ? String((data.site as { version?: string }).version)
+        : undefined;
+    setMarketingCache(ctx, siteVersion);
     ctx.body = data;
   },
 

@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_marketing_campaign_banners",
+  "info": { "displayName": "Campaign Banner" },
+  "attributes": {
+    "enabled": { "type": "boolean", "default": true },
+    "eyebrow": { "type": "string" },
+    "title": { "type": "string" },
+    "hint": { "type": "string" },
+    "ariaLabel": { "type": "string" },
+    "video": { "type": "media", "multiple": false, "allowedTypes": ["videos", "files"] },
+    "videoPoster": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "videoPosterAlt": { "type": "string" },
+    "fallbackImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "fallbackImageAlt": { "type": "string" }
+  }
+}

@@ -17,6 +17,9 @@
     "soleType": {
       "type": "string"
     },
+    "construction": {
+      "type": "string"
+    },
     "privateLabel": {
       "type": "string"
     },
@@ -24,6 +27,9 @@
       "type": "string"
     },
     "gradeOptions": {
+      "type": "string"
+    },
+    "packaging": {
       "type": "string"
     },
     "Sizes": {

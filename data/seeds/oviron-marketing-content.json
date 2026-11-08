@@ -1,0 +1,253 @@
+{
+  "brandSlug": "oviron",
+  "brandFields": {
+    "legalName": "Oviron Global Trade",
+    "logoTagline": "Global Trade, Import, Export",
+    "tagline": "Crafted for Distinction. Built for the World.",
+    "AboutBrand": "Explore leather footwear sourcing, wholesale supply, and private-label opportunities with Oviron. Contact us to discuss product specifications and export requirements.",
+    "skuPrefix": "OV"
+  },
+  "siteSetting": {
+    "seoDescription": "B2B leather footwear sourcing, wholesale supply, and private-label coordination.",
+    "publicTagline": "Where the luxury ends.",
+    "publicLegalName": "Oviron Global Trade",
+    "publicLogoTagline": "Global Trade, Import, Export",
+    "logoFullAlt": "Oviron wordmark",
+    "logoIconAlt": "Oviron emblem",
+    "faviconAlt": "Oviron",
+    "defaultShareImageAlt": "Oviron — Leather Footwear Sourcing & Export",
+    "ogTitle": "Oviron | B2B Leather Footwear Sourcing, Wholesale & Private Label",
+    "ogDescription": "B2B leather footwear sourcing, wholesale supply, and private-label coordination.",
+    "whatsappNumber": "+1234567890",
+    "businessEmail": "buyers@example.com",
+    "linkedInUrl": "https://www.linkedin.com/company/your-page",
+    "announcementEnabled": true,
+    "announcementItems": [
+      { "label": "B2B Footwear Sourcing", "sortOrder": 1 },
+      { "label": "Wholesale", "sortOrder": 2 },
+      { "label": "Private Label", "sortOrder": 3 }
+    ]
+  },
+  "homeMarketing": {
+    "footerBlurb": "Leather footwear sourcing, wholesale & private-label enquiries.",
+    "introSplash": {
+      "enabled": true,
+      "pre": "Leather footwear sourcing",
+      "title": "Oviron",
+      "tagline": "Where the luxury ends.",
+      "durationMs": 2800
+    },
+    "hero": {
+      "eyebrow": "Footwear sourcing & supply",
+      "title": "Crafted for distinction.",
+      "titleAccent": "Built for the world.",
+      "copy": "B2B leather footwear sourcing, wholesale supply, and private-label opportunities.",
+      "slideIntervalMs": 5000,
+      "highlights": [
+        { "label": "Wholesale sourcing", "sortOrder": 1 },
+        { "label": "Export enquiries", "sortOrder": 2 }
+      ],
+      "ctaPrimary": { "label": "Get a Quote", "href": "#contact" },
+      "ctaSecondary": { "label": "View Catalogue", "href": "/catalogue" },
+      "slides": [
+        { "sortOrder": 1, "imageAlt": "Leather footwear sourcing showcase" },
+        { "sortOrder": 2, "imageAlt": "Leather collection" },
+        { "sortOrder": 3, "imageAlt": "Editorial footwear" }
+      ]
+    },
+    "campaignBanner": {
+      "enabled": true,
+      "eyebrow": "Campaign · Studio shoot",
+      "title": "Your professional campaign headline",
+      "hint": "Optional hint under title",
+      "ariaLabel": "Campaign banner",
+      "videoPosterAlt": "Campaign poster",
+      "fallbackImageAlt": "Campaign banner"
+    },
+    "gallery": {
+      "sectionTitle": "Gallery",
+      "sectionSubtitle": "Representative styles and materials",
+      "items": [
+        { "key": "g1", "title": "Formal line", "sortOrder": 1, "span": "feature", "imageAlt": "Formal footwear" },
+        { "key": "g2", "title": "Loafer editorial", "sortOrder": 2, "span": "wide", "imageAlt": "Leather loafers" },
+        { "key": "g3", "title": "Chelsea boot", "sortOrder": 3, "span": "tall", "imageAlt": "Chelsea boots" },
+        { "key": "g4", "title": "Upper materials", "sortOrder": 4, "span": "normal", "imageAlt": "Leather grain detail" },
+        { "key": "g5", "title": "Casual assortment", "sortOrder": 5, "span": "normal", "imageAlt": "Casual leather shoes" },
+        { "key": "g6", "title": "Private label", "sortOrder": 6, "span": "feature", "imageAlt": "Private-label line" },
+        { "key": "g7", "title": "Export packaging", "sortOrder": 7, "span": "normal", "imageAlt": "Export cartons" },
+        { "key": "g8", "title": "Sole construction", "sortOrder": 8, "span": "wide", "imageAlt": "Sole and welt detail" }
+      ]
+    },
+    "approach": {
+      "eyebrow": "Our approach",
+      "title": "Partnerships begin with clarity.",
+      "lead": "Structured discussions before quotation.",
+      "steps": [
+        { "stepKey": "01", "title": "Product-Led", "copy": "Category, material, finish, and market.", "sortOrder": 1 },
+        { "stepKey": "02", "title": "Grade Clarity", "copy": "Internal grade and tolerances agreed upfront.", "sortOrder": 2 },
+        { "stepKey": "03", "title": "Buyer-First", "copy": "Virtual alignment on requirements and next steps.", "sortOrder": 3 }
+      ],
+      "imageAlt": "Formal leather footwear"
+    },
+    "privateLabel": {
+      "eyebrow": "Private label",
+      "title": "Your brand. Your vision.",
+      "lead": "From silhouette to box — scoped with your supplier lane, MOQ, and approval workflow before production.",
+      "bullets": [
+        {
+          "label": "Custom design",
+          "text": "Last, stitching, and hardware aligned to your line sheet.",
+          "sortOrder": 1
+        },
+        {
+          "label": "Materials & colors",
+          "text": "Leather grades, linings, and colorways confirmed for repeat runs.",
+          "sortOrder": 2
+        },
+        {
+          "label": "Packaging",
+          "text": "Boxes, tissue, and hang tags — artwork and print proofs.",
+          "sortOrder": 3
+        },
+        {
+          "label": "MOQ & samples",
+          "text": "Pilot pairs and pre-production sign-off before bulk.",
+          "sortOrder": 4
+        }
+      ],
+      "ctaPrimary": { "label": "Private label enquiry", "href": "#contact" },
+      "imageAlt": "Private-label footwear — studio product shot"
+    },
+    "faqItems": [
+      {
+        "key": "q1",
+        "question": "What footwear can you source?",
+        "answer": "Formal, business, casual, loafers, driving, sneakers, occasion, and festival styles — confirmed per product.",
+        "sortOrder": 1
+      },
+      {
+        "key": "q2",
+        "question": "Private-label branding?",
+        "answer": "Yes, subject to feasibility, MOQ, and approval.",
+        "sortOrder": 2
+      },
+      {
+        "key": "q3",
+        "question": "Minimum order quantity?",
+        "answer": "Depends on style, supplier, and customization — enquire for your product.",
+        "sortOrder": 3
+      },
+      {
+        "key": "q4",
+        "question": "Which quality grades do you offer?",
+        "answer": "Internal supplier grades from A+ through C — tolerances and finishes agreed per SKU before bulk.",
+        "sortOrder": 4
+      },
+      {
+        "key": "q5",
+        "question": "How long does sampling take?",
+        "answer": "Timelines depend on construction and materials. We confirm sampling windows when we review your brief.",
+        "sortOrder": 5
+      },
+      {
+        "key": "q6",
+        "question": "Do you support export documentation?",
+        "answer": "Yes — packing lists, commercial invoices, and buyer-specific export requirements are aligned with your logistics partner.",
+        "sortOrder": 6
+      },
+      {
+        "key": "q7",
+        "question": "Can we specify materials and soles?",
+        "answer": "Yes. Upper, lining, sole, and construction are confirmed on approved samples before production.",
+        "sortOrder": 7
+      },
+      {
+        "key": "q8",
+        "question": "What markets do you supply?",
+        "answer": "We work with international wholesale buyers. Share destination and compliance needs when you enquire.",
+        "sortOrder": 8
+      },
+      {
+        "key": "q9",
+        "question": "How is quality controlled before shipment?",
+        "answer": "Pre-shipment checks use the grade and tolerances agreed at sampling — details confirmed per programme.",
+        "sortOrder": 9
+      },
+      {
+        "key": "q10",
+        "question": "Are sizes flexible?",
+        "answer": "EU/UK/US size runs are agreed per SKU. Matrix confirmations are part of the spec pack.",
+        "sortOrder": 10
+      },
+      {
+        "key": "q11",
+        "question": "Can we mix categories in one programme?",
+        "answer": "Yes — shoes, belts, bags, wallets, and display boxes can be scoped in a single wholesale brief where feasible.",
+        "sortOrder": 11
+      },
+      {
+        "key": "q12",
+        "question": "How do we start an enquiry?",
+        "answer": "Share category, approximate volume, destination, and any branding needs via the contact form or email — we align on next steps.",
+        "sortOrder": 12
+      }
+    ],
+    "testimonialItems": [
+      {
+        "key": "t1",
+        "audience": "client",
+        "quote": "Clear grading and responsive communication on our wholesale program.",
+        "attribution": "Footwear buyer · EU",
+        "rating": 5,
+        "tags": "Wholesale",
+        "verified": true,
+        "sortOrder": 1
+      },
+      {
+        "key": "t2",
+        "audience": "buyer",
+        "quote": "Samples matched the agreed spec pack — bulk was consistent.",
+        "attribution": "Category manager · UK wholesale",
+        "rating": 5,
+        "tags": "Specs, Sampling",
+        "verified": true,
+        "sortOrder": 2
+      },
+      {
+        "key": "t3",
+        "audience": "client",
+        "quote": "Export paperwork was aligned with our forwarder from the first shipment.",
+        "attribution": "Import coordinator · GCC",
+        "rating": 4,
+        "tags": "Export",
+        "verified": false,
+        "sortOrder": 3
+      }
+    ],
+    "buyerProcessIntro": {
+      "eyebrow": "Process",
+      "title": "A straightforward way forward.",
+      "lead": "A clear path for wholesale and private-label enquiries."
+    },
+    "buyerProcessSteps": [
+      { "key": "s1", "title": "Share brief", "copy": "Category, qty, destination", "sortOrder": 1 },
+      { "key": "s2", "title": "Align specs", "copy": "Materials, grade, branding", "sortOrder": 2 },
+      { "key": "s3", "title": "Meet virtually", "copy": "Clarify terms & requirements", "sortOrder": 3 },
+      { "key": "s4", "title": "Review proposal", "copy": "Quote, samples, shipping", "sortOrder": 4 }
+    ],
+    "qualityGradesIntro": {
+      "eyebrow": "Grades",
+      "title": "Options for different needs.",
+      "lead": "Internal supplier labels — agreed per product before order.",
+      "disclaimer": "Labels vary by supplier — condition and tolerances confirmed per SKU."
+    },
+    "qualityGrades": [
+      { "key": "a-plus", "label": "A+", "sortOrder": 1 },
+      { "key": "a", "label": "A", "sortOrder": 2 },
+      { "key": "b-plus", "label": "B+", "sortOrder": 3 },
+      { "key": "b", "label": "B", "sortOrder": 4 },
+      { "key": "c-plus", "label": "C+", "sortOrder": 5 },
+      { "key": "c", "label": "C", "sortOrder": 6 }
+    ]
+  }
+}
