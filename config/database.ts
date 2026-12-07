@@ -24,7 +24,14 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Database 
 
   const databaseUrl = env('DATABASE_URL', '').trim();
 
-  if (client === 'postgres' && !databaseUrl && !env('DATABASE_HOST', '').trim()) {
+  const postgresConfigured = Boolean(databaseUrl || env('DATABASE_HOST', '').trim());
+
+  // Config is loaded during `strapi build` (no DB needed); validate only at runtime start.
+  if (
+    client === 'postgres' &&
+    !postgresConfigured &&
+    process.env.npm_lifecycle_event === 'start'
+  ) {
     throw new Error(
       'DATABASE_CLIENT=postgres but DATABASE_URL (or DATABASE_HOST) is not set. On Render, set DATABASE_URL to your Neon connection string.'
     );
